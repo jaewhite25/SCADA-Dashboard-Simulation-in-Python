@@ -1,0 +1,17 @@
+import tkinter as tk
+import random
+
+def update_data():
+    value = random.randint(0, 100)
+    label_var.set(f"Motor Speed: {value}")
+    root.after(1000, update_data)
+
+root = tk.Tk()
+root.title("Mini SCADA Dashboard")
+
+label_var = tk.StringVar()
+label = tk.Label(root, textvariable=label_var, font=("Arial", 24))
+label.pack(padx=20, pady=20)
+
+update_data()
+root.mainloop()
